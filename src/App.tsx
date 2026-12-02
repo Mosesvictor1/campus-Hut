@@ -32,6 +32,7 @@ import CampaignEditor from "./pages/admin/CampaignEditor";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import SeoLandingPage from "./pages/SeoLandingPage";
 import JoinReferral from "./pages/JoinReferral";
+import PaymentReturn from "./pages/PaymentReturn";
 import { seoLandingPages } from "@/data/seoLandingPages";
 
 const queryClient = new QueryClient();
@@ -39,9 +40,10 @@ const queryClient = new QueryClient();
 const PublicChrome = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith("/dashboard") || pathname === "/login";
-  // Invite links get a focused page without the site navigation.
-  const isInvite = pathname.startsWith("/join/");
-  if (isAdmin || isInvite) return <>{children}</>;
+  // Links into the mobile app get a focused page without the site navigation.
+  const isAppLink =
+    pathname.startsWith("/join/") || pathname.startsWith("/payment/return");
+  if (isAdmin || isAppLink) return <>{children}</>;
   return (
     <>
       <Navigation />
@@ -82,6 +84,7 @@ const AppRoutes = () => (
       </Route>
 
       <Route path="/join/:code" element={<JoinReferral />} />
+      <Route path="/payment/return" element={<PaymentReturn />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="/projects/:department" element={<DepartmentProjects />} />
       <Route path="/project" element={<ProjectDetail />} />

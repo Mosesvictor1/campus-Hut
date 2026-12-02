@@ -1,20 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Check, Copy } from "lucide-react";
+import { getPlatform } from "@/lib/platform";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.campushut.app";
 const APP_STORE_URL =
   "https://apps.apple.com/ng/app/campushut-student-app/id6755047066";
-
-const getPlatform = () => {
-  const ua = navigator.userAgent;
-  if (/android/i.test(ua)) return "android";
-  // iPadOS reports itself as a Mac, so check for touch as well.
-  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
-  if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return "ios";
-  return "other";
-};
 
 // The fallback covers in-app browsers that block the Clipboard API.
 const copyText = async (text: string) => {
