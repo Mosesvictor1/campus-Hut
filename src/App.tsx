@@ -33,7 +33,6 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import SeoLandingPage from "./pages/SeoLandingPage";
 import JoinReferral from "./pages/JoinReferral";
 import PaymentReturn from "./pages/PaymentReturn";
-import MockCheckout from "./pages/MockCheckout";
 import { seoLandingPages } from "@/data/seoLandingPages";
 
 const queryClient = new QueryClient();
@@ -86,8 +85,6 @@ const AppRoutes = () => (
 
       <Route path="/join/:code" element={<JoinReferral />} />
       <Route path="/payment/return" element={<PaymentReturn />} />
-      {/* Test-only checkout for the app's PAYMENT_MOCK_MODE. Remove with it. */}
-      <Route path="/payment/mock-checkout" element={<MockCheckout />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="/projects/:department" element={<DepartmentProjects />} />
       <Route path="/project" element={<ProjectDetail />} />

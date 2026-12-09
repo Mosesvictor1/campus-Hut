@@ -2,13 +2,12 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getPlatform } from "@/lib/platform";
 
-// Payment providers name the reference differently.
-const REFERENCE_KEYS = ["reference", "trxref", "tx_ref", "paymentReference"];
-// Keep in step with the mobile app, which ignores anything else.
-const REFERENCE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._=-]{3,127}$/;
+// The backend puts the user's email in `reference`. Keep in step with the
+// mobile app, which ignores anything else.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Where checkout sends mobile app users back (/payment/return?reference=…).
+ * Where checkout sends mobile app users back (/payment/return?reference={email}).
  * Phones do not always open the app from this link by themselves, so the page
  * opens it through the campushut:// scheme and offers a button.
  *
@@ -17,11 +16,15 @@ const REFERENCE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._=-]{3,127}$/;
  */
 const PaymentReturn = () => {
   const [params] = useSearchParams();
+  // An unencoded "+" in an email arrives as a space, so it is put back.
+  const candidate = (params.get("reference") ?? "").trim().replace(/ /g, "+");
   const reference =
-    REFERENCE_KEYS.map((key) => params.get(key) ?? "").find((value) =>
-      REFERENCE_PATTERN.test(value),
-    ) ?? "";
-  const platform = getPlatform();
+    candidate.length <= 254 && EMAIL_PATTERN.test(candidate) ? candidate : "";
+  const detected = getPlatform();
+  // A phone in "Desktop site" mode hides its Android UA; a touch screen still
+  // means the app is the right place to go, so keep the button.
+  const platform =
+    detected === "other" && navigator.maxTouchPoints > 0 ? "android" : detected;
 
   const query = reference
     ? `?reference=${encodeURIComponent(reference)}`
@@ -71,11 +74,6 @@ const PaymentReturn = () => {
           </a>
         )}
 
-        {reference && (
-          <p className="mt-4 break-all text-xs text-gray-500">
-            Payment reference: <span className="select-all">{reference}</span>
-          </p>
-        )}
       </div>
     </div>
   );
