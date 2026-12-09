@@ -17,7 +17,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PaymentReturn = () => {
   const [params] = useSearchParams();
   // An unencoded "+" in an email arrives as a space, so it is put back.
-  const candidate = (params.get("reference") ?? "").trim().replace(/ /g, "+");
+  // The backend may append a second "?reference=fcr-..." to the link, so the
+  // email is everything before the first "?" or "&".
+  const candidate = (params.get("reference") ?? "")
+    .split(/[?&]/)[0]
+    .trim()
+    .replace(/ /g, "+");
   const reference =
     candidate.length <= 254 && EMAIL_PATTERN.test(candidate) ? candidate : "";
   const detected = getPlatform();
