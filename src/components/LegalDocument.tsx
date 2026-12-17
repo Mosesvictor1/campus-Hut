@@ -64,7 +64,7 @@ const LegalDocument = ({
   lastUpdated,
   sections,
 }: LegalDocumentProps) => (
-  <div className="min-h-screen bg-gray-100 flex flex-col items-center py-8 px-1 sm:py-12 sm:px-4">
+  <div className="min-h-screen bg-gray-100 flex flex-col items-center pt-24 pb-8 px-1 sm:pt-28 sm:pb-12 sm:px-4">
     <div className="w-full max-w-full sm:max-w-3xl lg:max-w-5xl xl:max-w-6xl flex flex-col">
       <nav className="mb-4 sm:mb-8">
         <Link
@@ -75,7 +75,7 @@ const LegalDocument = ({
         </Link>
       </nav>
       <div className="bg-white border border-gray-200 rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-8 xl:p-16">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-center">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-center text-gray-900">
           {title}
         </h1>
         <p className="mb-8 sm:mb-12 text-gray-700 text-center text-sm sm:text-base">
@@ -86,7 +86,7 @@ const LegalDocument = ({
         <div className="space-y-8 sm:space-y-10 text-gray-800 text-base sm:text-lg">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="text-xl sm:text-2xl font-bold mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold mb-3 text-gray-900">
                 {section.title}
               </h2>
               <div className="space-y-3 text-gray-600">
