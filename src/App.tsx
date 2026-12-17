@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -37,6 +38,15 @@ import { seoLandingPages } from "@/data/seoLandingPages";
 
 const queryClient = new QueryClient();
 
+// Reset scroll on route change (skipped for #anchor links).
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
 const PublicChrome = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith("/dashboard") || pathname === "/login";
@@ -55,6 +65,7 @@ const PublicChrome = ({ children }: { children: React.ReactNode }) => {
 
 const AppRoutes = () => (
   <PublicChrome>
+    <ScrollToTop />
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route

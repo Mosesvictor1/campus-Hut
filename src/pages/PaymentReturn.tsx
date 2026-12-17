@@ -31,14 +31,31 @@ const PaymentReturn = () => {
   const platform =
     detected === "other" && navigator.maxTouchPoints > 0 ? "android" : detected;
 
-  const query = reference
-    ? `?reference=${encodeURIComponent(reference)}`
-    : "";
-  const appLink = `campushut://payment/return${query}`;
+  // The backend may append a second "?reference=fcr-..." (the payment
+  // reference) after the email. Pass both to the app.
+  const rawReference = params.get("reference") ?? "";
+  const paymentReference =
+    rawReference
+      .split(/[?&]/)
+      .slice(1)
+      .map((part) => part.replace(/^reference=/, "").trim())
+      .reverse()
+      .find((part) => /^[A-Za-z0-9][A-Za-z0-9._=-]{3,127}$/.test(part)) ??
+    (rawReference && !rawReference.includes("@") &&
+    /^[A-Za-z0-9][A-Za-z0-9._=-]{3,127}$/.test(rawReference)
+      ? rawReference
+      : "");
+
+  const query = new URLSearchParams({
+    ...(reference ? { email: reference } : {}),
+    ...(paymentReference ? { reference: paymentReference } : {}),
+  }).toString();
+  const queryString = query ? `?${query}` : "";
+  const appLink = `campushut://payment/return${queryString}`;
   // Android: the intent form opens the Play Store if the app is missing.
   const buttonLink =
     platform === "android"
-      ? `intent://payment/return${query}#Intent;scheme=campushut;package=com.campushut.app;end`
+      ? `intent://payment/return${queryString}#Intent;scheme=campushut;package=com.campushut.app;end`
       : appLink;
 
   useEffect(() => {
